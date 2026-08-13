@@ -1,0 +1,246 @@
+---
+const projects = [
+  {
+    number: '01',
+    tag: 'REPORTING AUTOMATION',
+    title: 'Enterprise compliance reporting automation',
+    summary: 'Rebuilt a recurring compliance-reporting workflow so completion metrics, manager rollups, operating-unit summaries, and branded outputs could be generated consistently from messy source data.',
+    challenge: 'The process depended on repetitive spreadsheet work across employee, manager, course, and organizational data, making monthly reporting slow and difficult to standardize.',
+    solution: 'Created automated data-cleaning, mapping, aggregation, and output workflows with business rules built directly into the process.',
+    impact: 'Reduced manual reporting effort and created a repeatable reporting system that could scale across multiple business segments.',
+    tools: ['Python', 'Pandas', 'Excel', 'VBA', 'Data Automation']
+  },
+  {
+    number: '02',
+    tag: 'GEOSPATIAL ANALYTICS',
+    title: 'Interactive map for 1,200+ operating locations',
+    summary: 'Turned a large operating-location dataset into an interactive geographic view with employee counts, management context, addresses, and location-level information.',
+    challenge: 'A spreadsheet could show where locations existed, but it could not make geographic patterns, concentration, or location context immediately visible.',
+    solution: 'Built a browser-based location intelligence tool using Leaflet and GeoJSON, with dynamically sized markers and contextual information available at each location.',
+    impact: 'Made a nationwide operating footprint easier to explore and gave stakeholders a much faster way to understand location-level context.',
+    tools: ['JavaScript', 'Leaflet', 'GeoJSON', 'Python', 'Data Visualization']
+  },
+  {
+    number: '03',
+    tag: 'PEOPLE ANALYTICS',
+    title: 'Talent and succession analytics',
+    summary: 'Developed automated talent-mapping tools combining performance, potential, promotion readiness, retention risk, and impact-of-loss measures.',
+    challenge: 'Talent decisions required multiple dimensions of assessment data to be interpreted together while still producing an output leaders could understand quickly.',
+    solution: 'Built scoring logic, segmentation rules, and automated visual outputs that translated assessment inputs into structured talent views.',
+    impact: 'Created a consistent framework for comparing talent information and turning qualitative assessment inputs into decision-ready outputs.',
+    tools: ['Python', 'Excel', 'People Analytics', 'Scoring Models', 'Automation']
+  },
+  {
+    number: '04',
+    tag: 'ASSESSMENT REPORTING',
+    title: 'Automated 360° feedback reporting system',
+    summary: 'Built a reporting pipeline that converts multi-rater feedback data into individualized PDF reports with competency summaries and compact visualizations.',
+    challenge: 'Raw assessment results were useful analytically but too cumbersome to turn into polished participant-facing reports by hand.',
+    solution: 'Automated the data transformation, visual reporting, and PDF generation process using reusable templates.',
+    impact: 'Made individualized reporting repeatable while preserving a consistent presentation across participants and competency areas.',
+    tools: ['Python', 'Pandas', 'Jinja2', 'WeasyPrint', 'PDF Automation']
+  },
+  {
+    number: '05',
+    tag: 'PSYCHOMETRICS',
+    title: 'Multi-dimensional assessment analytics',
+    summary: 'Analyzed personality, career-interest, and item-level assessment data using multidimensional scoring, percentile interpretation, and item-response modeling.',
+    challenge: 'Assessment datasets contained multiple scales, item formats, and latent dimensions that could not be summarized meaningfully with a single score.',
+    solution: 'Combined statistical modeling and structured reporting to create interpretable profiles while preserving the multidimensional nature of the data.',
+    impact: 'Produced richer assessment insights and a framework for translating complex psychometric results into understandable outputs.',
+    tools: ['R', 'IRT', 'Python', 'Statistics', 'Assessment Analytics']
+  }
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content="Selected Sum of Squares data analytics work spanning reporting automation, geospatial analytics, people analytics, assessment reporting, and statistical modeling." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Work | Sum of Squares</title>
+    <style is:global>
+      :root {
+        --ink: #0b0b0b;
+        --paper: #f5f4ef;
+        --soft: #e7e5dd;
+        --muted: #62625e;
+        --max: 1180px;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: inherit; }
+      .wrap { width: min(calc(100% - 40px), var(--max)); margin: 0 auto; }
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        backdrop-filter: blur(16px);
+        background: color-mix(in srgb, var(--paper) 88%, transparent);
+        border-bottom: 1px solid rgba(11,11,11,.12);
+      }
+      nav { height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+      .brand { text-decoration: none; display: inline-flex; align-items: center; }
+      .logo { height: 58px; width: auto; display: block; }
+      .navlinks { display: flex; align-items: center; gap: 24px; }
+      .navlinks a { text-decoration: none; font-size: .9rem; }
+      .navlinks .cta { padding: 11px 16px; border-radius: 999px; background: var(--ink); color: white; }
+
+      .page-hero {
+        padding: 120px 0 100px;
+        border-bottom: 1px solid rgba(11,11,11,.18);
+        position: relative;
+        overflow: hidden;
+      }
+      .page-hero::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        opacity: .25;
+        background-image:
+          linear-gradient(rgba(11,11,11,.08) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(11,11,11,.08) 1px, transparent 1px);
+        background-size: 48px 48px;
+        mask-image: linear-gradient(to bottom, black, transparent 90%);
+      }
+      .page-hero .wrap { position: relative; }
+      .eyebrow { display: flex; align-items: center; gap: 10px; font-size: .78rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; margin-bottom: 26px; }
+      .eyebrow::before { content: ''; width: 36px; height: 1px; background: var(--ink); }
+      h1 { margin: 0; max-width: 1050px; font-size: clamp(4rem, 8.5vw, 8rem); line-height: .9; letter-spacing: -.07em; }
+      h1 em { font-family: Georgia, serif; font-weight: 400; }
+      .intro { margin-top: 45px; max-width: 780px; font-size: clamp(1.15rem, 2vw, 1.5rem); line-height: 1.55; letter-spacing: -.02em; }
+
+      .projects { border-bottom: 1px solid rgba(11,11,11,.18); }
+      .project { padding: 92px 0; border-bottom: 1px solid rgba(11,11,11,.18); }
+      .project:last-child { border-bottom: 0; }
+      .project-top { display: grid; grid-template-columns: .45fr 1.55fr; gap: 50px; }
+      .meta { display: flex; flex-direction: column; gap: 10px; }
+      .num { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted); font-size: .78rem; }
+      .tag { font-size: .74rem; font-weight: 700; letter-spacing: .11em; }
+      h2 { margin: 0 0 26px; font-size: clamp(2.6rem, 5.5vw, 5.2rem); line-height: .95; letter-spacing: -.055em; }
+      .summary { margin: 0; max-width: 830px; font-size: clamp(1.15rem, 2vw, 1.5rem); line-height: 1.55; color: var(--muted); }
+      .details { margin-top: 60px; margin-left: calc(22.5% + 25px); display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+      .detail { border-top: 1px solid var(--ink); padding-top: 18px; }
+      .detail h3 { margin: 0 0 12px; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; }
+      .detail p { margin: 0; color: var(--muted); line-height: 1.65; }
+      .tools { margin-top: 34px; margin-left: calc(22.5% + 25px); display: flex; flex-wrap: wrap; gap: 8px; }
+      .chip { border: 1px solid rgba(11,11,11,.4); border-radius: 999px; padding: 8px 11px; font-size: .8rem; }
+
+      .note { padding: 70px 0; border-bottom: 1px solid rgba(11,11,11,.18); }
+      .note-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 40px; }
+      .kicker { font-size: .78rem; letter-spacing: .13em; font-weight: 700; text-transform: uppercase; }
+      .note p { margin: 0; max-width: 780px; font-size: 1.05rem; color: var(--muted); line-height: 1.7; }
+
+      .contact { background: var(--ink); color: white; text-align: center; padding: 120px 0; }
+      .contact h2 { max-width: 880px; margin: 0 auto 28px; }
+      .contact p { color: #bdbdb7; max-width: 650px; margin: 0 auto 36px; line-height: 1.6; }
+      .button { display: inline-flex; min-height: 54px; padding: 0 23px; align-items: center; justify-content: center; border-radius: 999px; background: white; color: var(--ink); text-decoration: none; font-weight: 700; }
+      footer { background: var(--ink); color: white; padding: 28px 0 42px; }
+      .footer-inner { display: flex; justify-content: space-between; gap: 20px; color: #8f8f89; font-size: .78rem; }
+
+      @media (max-width: 800px) {
+        .navlinks a:not(.cta) { display: none; }
+        .page-hero { padding: 90px 0 75px; }
+        .project-top, .note-grid { grid-template-columns: 1fr; }
+        .details, .tools { margin-left: 0; }
+        .details { grid-template-columns: 1fr; }
+        .project { padding: 72px 0; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <nav>
+          <a class="brand" href="/" aria-label="Sum of Squares home">
+            <img src="/logo.png" alt="Sum of Squares" class="logo" />
+          </a>
+          <div class="navlinks">
+            <a href="/#services">Services</a>
+            <a href="/work" aria-current="page">Work</a>
+            <a href="/about">About</a>
+            <a class="cta" href="/#contact">Start a project</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-hero">
+        <div class="wrap">
+          <div class="eyebrow">Selected work</div>
+          <h1>Built around the <em>problem.</em></h1>
+          <p class="intro">A selection of analytics, automation, reporting, and data-product work. Client and employer names are intentionally omitted where the underlying work is confidential.</p>
+        </div>
+      </section>
+
+      <div class="projects">
+        {projects.map((project) => (
+          <article class="project">
+            <div class="wrap">
+              <div class="project-top">
+                <div class="meta">
+                  <span class="num">{project.number}</span>
+                  <span class="tag">{project.tag}</span>
+                </div>
+                <div>
+                  <h2>{project.title}</h2>
+                  <p class="summary">{project.summary}</p>
+                </div>
+              </div>
+              <div class="details">
+                <div class="detail">
+                  <h3>Challenge</h3>
+                  <p>{project.challenge}</p>
+                </div>
+                <div class="detail">
+                  <h3>Approach</h3>
+                  <p>{project.solution}</p>
+                </div>
+                <div class="detail">
+                  <h3>Result</h3>
+                  <p>{project.impact}</p>
+                </div>
+              </div>
+              <div class="tools" aria-label="Project tools">
+                {project.tools.map((tool) => <span class="chip">{tool}</span>)}
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <section class="note">
+        <div class="wrap note-grid">
+          <div class="kicker">A note on confidentiality</div>
+          <p>Many analytics projects involve internal employee, operational, or business data. These examples focus on the problem solved, the technical approach, and the type of outcome rather than exposing proprietary datasets or confidential organizational details.</p>
+        </div>
+      </section>
+
+      <section class="contact">
+        <div class="wrap">
+          <h2>Have a similar problem?</h2>
+          <p>If reporting takes too long, your data lives in too many places, or the information you need is hard to see, there is probably a cleaner way to build it.</p>
+          <a class="button" href="/#contact">Start a conversation →</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap footer-inner">
+        <span>© 2026 Sum of Squares</span>
+        <span>Data Analytics Consulting</span>
+      </div>
+    </footer>
+  </body>
+</html>

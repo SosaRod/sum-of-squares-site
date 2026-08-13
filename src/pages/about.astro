@@ -1,0 +1,289 @@
+---
+const expertise = [
+  'Data Analytics',
+  'Reporting Automation',
+  'Business Intelligence',
+  'Dashboards',
+  'People Analytics',
+  'Python',
+  'SQL',
+  'Excel',
+  'Power BI',
+  'Tableau'
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content="About the team behind Sum of Squares, a data analytics consultancy focused on reporting automation, dashboards, business intelligence, and practical analytics." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>About | Sum of Squares</title>
+    <style is:global>
+      :root {
+        --ink: #0b0b0b;
+        --paper: #f5f4ef;
+        --soft: #e7e5dd;
+        --muted: #62625e;
+        --max: 1180px;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: inherit; }
+      .wrap { width: min(calc(100% - 40px), var(--max)); margin: 0 auto; }
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        backdrop-filter: blur(16px);
+        background: color-mix(in srgb, var(--paper) 88%, transparent);
+        border-bottom: 1px solid rgba(11,11,11,.12);
+      }
+      nav {
+        height: 74px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+      .brand { text-decoration: none; display: inline-flex; align-items: center; }
+      .logo { height: 58px; width: auto; display: block; }
+      .navlinks { display: flex; align-items: center; gap: 24px; }
+      .navlinks a { text-decoration: none; font-size: .9rem; }
+      .navlinks .cta { padding: 11px 16px; border-radius: 999px; background: var(--ink); color: white; }
+
+      .page-hero {
+        padding: 120px 0 95px;
+        border-bottom: 1px solid rgba(11,11,11,.18);
+        position: relative;
+        overflow: hidden;
+      }
+      .page-hero::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        opacity: .25;
+        background-image:
+          linear-gradient(rgba(11,11,11,.08) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(11,11,11,.08) 1px, transparent 1px);
+        background-size: 48px 48px;
+        mask-image: linear-gradient(to bottom, black, transparent 90%);
+      }
+      .page-hero .wrap { position: relative; }
+      .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: .78rem;
+        font-weight: 700;
+        letter-spacing: .13em;
+        text-transform: uppercase;
+        margin-bottom: 26px;
+      }
+      .eyebrow::before { content: ''; width: 36px; height: 1px; background: var(--ink); }
+      h1 {
+        margin: 0;
+        max-width: 1000px;
+        font-size: clamp(4rem, 8.5vw, 8rem);
+        line-height: .9;
+        letter-spacing: -.07em;
+      }
+      h1 em { font-family: Georgia, serif; font-weight: 400; }
+      .intro {
+        margin-top: 45px;
+        max-width: 760px;
+        font-size: clamp(1.15rem, 2vw, 1.5rem);
+        line-height: 1.55;
+        letter-spacing: -.02em;
+      }
+
+      section { padding: 105px 0; border-bottom: 1px solid rgba(11,11,11,.18); }
+      .bio-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 90px; align-items: start; }
+      .team-heading { margin-bottom: 70px; }
+      .team-divider { height: 1px; background: rgba(11,11,11,.18); margin: 90px 0; }
+      .jordan-bio { padding-top: 0; }
+      .identity-card {
+        border: 1px solid var(--ink);
+        border-radius: 20px;
+        padding: 28px;
+        position: sticky;
+        top: 110px;
+      }
+      .identity-card .monogram { font-family: Georgia, serif; font-size: 5rem; line-height: 1; letter-spacing: -.08em; }
+      .identity-card h2 { margin: 35px 0 5px; font-size: 2rem; letter-spacing: -.04em; }
+      .identity-card p { margin: 0; color: var(--muted); line-height: 1.5; }
+      .bio-copy p {
+        margin: 0 0 28px;
+        font-size: clamp(1.25rem, 2.2vw, 1.8rem);
+        line-height: 1.5;
+        letter-spacing: -.025em;
+      }
+      .bio-copy p.secondary { font-size: 1.02rem; line-height: 1.75; color: var(--muted); max-width: 720px; }
+      .pullquote {
+        margin: 55px 0;
+        padding: 34px 0 34px 32px;
+        border-left: 3px solid var(--ink);
+        font-family: Georgia, serif;
+        font-size: clamp(1.8rem, 3.5vw, 3.2rem);
+        line-height: 1.15;
+      }
+
+      .section-head { display: grid; grid-template-columns: 1fr 2fr; gap: 40px; margin-bottom: 55px; }
+      .kicker { font-size: .78rem; letter-spacing: .13em; font-weight: 700; text-transform: uppercase; }
+      h3 { margin: 0; font-size: clamp(2.6rem, 5vw, 4.8rem); line-height: .95; letter-spacing: -.055em; }
+      .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+      .chip { border: 1px solid rgba(11,11,11,.45); border-radius: 999px; padding: 11px 15px; font-size: .88rem; }
+      .principles { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--ink); }
+      .principle { padding: 32px 34px 45px 0; border-bottom: 1px solid var(--ink); }
+      .principle + .principle { border-left: 1px solid var(--ink); padding-left: 34px; }
+      .principle span { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted); font-size: .76rem; }
+      .principle h4 { margin: 45px 0 14px; font-size: 1.65rem; letter-spacing: -.035em; }
+      .principle p { margin: 0; color: var(--muted); line-height: 1.65; }
+
+      .contact { background: var(--ink); color: white; text-align: center; padding: 115px 0; }
+      .contact h3 { max-width: 850px; margin: 0 auto 28px; }
+      .contact p { color: #bdbdb7; max-width: 650px; margin: 0 auto 36px; line-height: 1.6; }
+      .button { display: inline-flex; min-height: 54px; padding: 0 23px; align-items: center; justify-content: center; border-radius: 999px; background: white; color: var(--ink); text-decoration: none; font-weight: 700; }
+      footer { background: var(--ink); color: white; padding: 28px 0 42px; }
+      .footer-inner { display: flex; justify-content: space-between; gap: 20px; color: #8f8f89; font-size: .78rem; }
+
+      @media (max-width: 800px) {
+        .navlinks a:not(.cta) { display: none; }
+        .page-hero { padding: 90px 0 75px; }
+        .bio-grid, .section-head, .principles { grid-template-columns: 1fr; }
+        .identity-card { position: static; }
+        .principle + .principle { border-left: 0; padding-left: 0; }
+        section { padding: 80px 0; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <nav>
+          <a class="brand" href="/" aria-label="Sum of Squares home">
+            <img src="/logo.png" alt="Sum of Squares" class="logo" />
+          </a>
+          <div class="navlinks">
+            <a href="/#services">Services</a>
+            <a href="/work">Work</a>
+            <a href="/about" aria-current="page">About</a>
+            <a class="cta" href="/#contact">Start a project</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-hero">
+        <div class="wrap">
+          <div class="eyebrow">About Sum of Squares</div>
+          <h1>Data is technical. Decisions are <em>human.</em></h1>
+          <p class="intro">We help organizations bridge that gap with analytics systems that are clear, useful, and built around the way people actually work.</p>
+        </div>
+      </section>
+
+      <section class="team-bio">
+        <div class="wrap">
+          <div class="section-head team-heading">
+            <div class="kicker">The team</div>
+            <h3>Two partners. One practical approach to data.</h3>
+          </div>
+          <div class="bio-grid">
+          <aside class="identity-card">
+            <div class="monogram">RS</div>
+            <h2>Rodrigo Sosa</h2>
+            <p>Founder & Analytics Consultant<br />Sum of Squares</p>
+          </aside>
+          <div class="bio-copy">
+            <p>I’m a data analytics consultant focused on turning complicated business data into tools people can actually use.</p>
+            <p class="secondary">My work sits at the intersection of analytics, automation, reporting, and business operations. I build dashboards, automate repetitive reporting processes, analyze complex datasets, and create custom solutions using tools such as Python, SQL, Excel, Power BI, Tableau, and JavaScript.</p>
+            <p class="secondary">My background also includes enterprise learning technology, workforce and people analytics, compliance reporting, assessment analytics, and operational data. That means I’m comfortable not only with the numbers, but with the systems, processes, and stakeholders behind them.</p>
+            <div class="pullquote">The goal is simple: make your data useful.</div>
+            <p class="secondary">I care about solutions that are maintainable after the project ends. Good analytics should reduce friction, improve visibility, and make the next decision easier — not create another black box your team has to manage.</p>
+          </div>
+          </div>
+
+          <div class="team-divider"></div>
+
+          <div class="bio-grid jordan-bio">
+            <aside class="identity-card">
+              <div class="monogram">JG</div>
+              <h2>Jordan Gill</h2>
+              <p>Founder & Analytics Consultant<br />Sum of Squares</p>
+            </aside>
+            <div class="bio-copy">
+              <p>Jordan Gill is a founder and Analytics consultant at Sum of Squares, working to help organizations turn business questions into clear, practical analytics solutions.</p>
+              <p class="secondary">Sum of Squares bring a collaborative approach to each engagement: understand the problem first, build only what is useful, and make sure the final solution is something the client can actually use.</p>
+              <div class="pullquote">Good analytics should make the next decision easier.</div>
+              <p class="secondary">Jordan brings a deep expertise to client work and helps keep solutions grounded in the business problem rather than the tool. The result is work designed to be understandable, actionable, and useful beyond the initial engagement.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="wrap">
+          <div class="section-head">
+            <div class="kicker">Expertise</div>
+            <h3>Technical range with business context.</h3>
+          </div>
+          <div class="chips" aria-label="Areas of expertise">
+            {expertise.map((item) => <span class="chip">{item}</span>)}
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="wrap">
+          <div class="section-head">
+            <div class="kicker">How we work</div>
+            <h3>Useful beats impressive.</h3>
+          </div>
+          <div class="principles">
+            <article class="principle">
+              <span>01</span>
+              <h4>Start with the decision</h4>
+              <p>Before choosing a tool or model, define what the analysis needs to help someone decide or do differently.</p>
+            </article>
+            <article class="principle">
+              <span>02</span>
+              <h4>Automate the boring parts</h4>
+              <p>Repetitive reporting and manual cleanup are usually opportunities to create faster, more reliable workflows.</p>
+            </article>
+            <article class="principle">
+              <span>03</span>
+              <h4>Leave a system behind</h4>
+              <p>The finished work should be understandable, maintainable, and useful after the engagement is over.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact">
+        <div class="wrap">
+          <h3>Want to see what that looks like in practice?</h3>
+          <p>Explore examples of reporting automation, location intelligence, talent analytics, assessment reporting, and other data products.</p>
+          <a class="button" href="/work">View selected work →</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap footer-inner">
+        <span>© 2026 Sum of Squares</span>
+        <span>Data Analytics Consulting</span>
+      </div>
+    </footer>
+  </body>
+</html>
